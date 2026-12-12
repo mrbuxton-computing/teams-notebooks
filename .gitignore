@@ -5,3 +5,4 @@ dist/
 teams/build/
 .tools/
 site/
+private/

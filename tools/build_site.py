@@ -16,7 +16,7 @@ if SITE.exists():
     shutil.rmtree(SITE)
 shutil.copytree(ROOT / "dist", SITE / "lite")
 (SITE / "static").mkdir()
-for name in ("tab.js", "notebook.css", "display.js", "notebook.js", "answers.js", "teaching.py",
+for name in ("tab.js", "notebook.css", "display.js", "notebook.js", "answers.js", "hints.js", "teaching.py",
              "home.css", "home.js"):
     shutil.copy(STATIC / name, SITE / "static")
 for folder in ("fonts", "vendor"):
@@ -30,7 +30,8 @@ for old, new in [
     ("</head>", '<link rel="stylesheet" href="../../static/notebook.css">\n'
      '<script src="../../static/display.js"></script>\n'
      '<script src="../../static/notebook.js"></script>\n'
-     '<script src="../../static/answers.js"></script>\n</head>'),
+     '<script src="../../static/answers.js"></script>\n'
+     '<script src="../../static/hints.js"></script>\n</head>'),
     ("<title>Jupyter Notebook - Notebooks</title>", "<title>Python Notebooks</title>"),
     ("Loading JupyterLite...", "Getting Python ready..."),
 ]:

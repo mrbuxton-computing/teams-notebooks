@@ -15,6 +15,7 @@ assert shell.run_cell(code, silent=True).success
 
 # (code, text that must appear in the report)
 ERRORS = [
+    ("a = 1\nif a ____ [1]:\n    pass", ["line 2", "Replace every ____"]),
     ("while True:\n    pass", ["line 1", "ran 20 times", "while True:"]),
     ("# loop limit: 50\nwhile True:\n    pass", ["line 2", "ran 50 times"]),
     ("def go():\n    while True:\n        pass\ngo()", ["line 2, inside the function go()", "ran 20 times"]),

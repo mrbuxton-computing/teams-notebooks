@@ -310,3 +310,19 @@ body[data-notebook] .jupyterlite-loading-indicator-text { bottom: 50%; color: va
 
 /* Show != == <= >= exactly as typed. JetBrains Mono would join them into one symbol. */
 body[data-notebook], body[data-notebook] :is(.cm-editor, .cm-editor *, pre, code, table, input, textarea) { font-variant-ligatures: none !important; }
+
+/* ---- Tracked hints ---- */
+.nb-hint { display: block; }
+body[data-notebook] .nb-hint-box [hidden] { display: none; }
+.nb-hint-box button { min-height: 48px; padding: 0 24px; border: 1px solid var(--nb-line); border-radius: 24px !important; background: none; color: var(--nb-ink); font: 600 1em var(--nb-sans); cursor: pointer; }
+.nb-hint-box .nb-hint-send { border-color: var(--nb-accent); background: var(--nb-accent); color: var(--nb-on-accent); }
+.nb-hint-box button:disabled { opacity: 0.6; cursor: default; }
+.nb-hint-form { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; padding: 20px; border-radius: 18px; background: var(--nb-card); }
+.nb-hint-form p { flex-basis: 100%; margin: 0 !important; }
+.nb-hint-form label { display: grid; gap: 6px; }
+.nb-hint-form input { box-sizing: border-box; width: 140px; height: 48px; padding: 0 14px; border: 1px solid var(--nb-line); border-radius: 12px; background: var(--nb-field); color: var(--nb-ink); font: 400 1em var(--nb-sans); text-transform: uppercase; }
+.nb-hint-status:empty { display: none; }
+.nb-hint-status { margin: 12px 0 0 !important; }
+.nb-hint-answer { padding: 20px; border-radius: 18px; background: var(--nb-card); }
+body[data-notebook] .nb-hint-answer pre { margin: 0; padding: 0; background: none; color: var(--nb-ink); font: 400 var(--nb-code)/1.65 var(--nb-mono); white-space: pre-wrap; }
+.nb-hint-box :focus-visible { outline: 3px solid var(--nb-accent); outline-offset: 3px; }

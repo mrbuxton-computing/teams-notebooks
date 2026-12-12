@@ -119,6 +119,6 @@
   // Double-clicking normally opens a text cell for editing. Don't let pupils do
   // that by accident in a cell that holds their answers.
   document.addEventListener("dblclick", (event) => {
-    if (event.target.closest?.(".jp-MarkdownCell")?.querySelector(".nb-field")) event.stopPropagation();
+    if (event.target.closest?.(".jp-MarkdownCell")?.querySelector(".nb-field, .nb-hint")) event.stopPropagation();
   }, true);
 })();

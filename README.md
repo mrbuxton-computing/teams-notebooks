@@ -26,6 +26,9 @@ In a text (Markdown) cell:
 
 - `[blank]` is a short gap, in a sentence or a table cell.
 - `[box]` is a larger box for a written answer.
+- `[hint 1]` is a button that asks for the pupil's initials, sends them to your Power Automate flow, and shows the flow's reply. Add the flow to the notebook's metadata: `"hints": {"worksheet": "KrillionDictionaries", "url": "https://..."}`.
+
+Keep notebooks containing a flow's address in `private/`, which is never published. Anyone with the address can send it requests.
 
 Start each task with a heading (`## 2. Fill in the table`). Pupils can turn on "One step at a time", and each heading starts a new step.
 
