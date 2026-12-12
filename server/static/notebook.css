@@ -1,0 +1,309 @@
+/* The pupil view of the notebook: light, dark and three text sizes.
+   Change colours, fonts and sizes in the first block only. */
+
+@font-face { font-family: "Atkinson Hyperlegible Next"; src: url("fonts/AtkinsonHyperlegibleNext.ttf"); font-weight: 200 800; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("fonts/JetBrainsMono-Bold.ttf"); font-weight: 700; }
+
+/* ---- Change the look here. Keep text at 4.5:1 contrast or better. ---- */
+html {
+  --nb-bg: #fbfbfd;
+  --nb-card: #f1f1f4;
+  --nb-field: #ffffff;
+  --nb-ink: #1d1d1f;
+  --nb-soft: #5c5c62;
+  --nb-line: #85858c;
+  --nb-hair: #dedee3;
+  --nb-accent: #0a5bc4;
+  --nb-on-accent: #ffffff;
+  --nb-keyword: #0a4a9e;
+  --nb-string: #8a3b00;
+  --nb-warn: #fff1e0;
+  --nb-warn-ink: #7a3300;
+  --nb-sans: "Atkinson Hyperlegible Next", "Segoe UI", sans-serif;
+  --nb-mono: "JetBrains Mono", Consolas, monospace;
+  --nb-text: 19px;
+  --nb-code: 17px;
+  --nb-width: 760px;
+  color-scheme: light;
+}
+html.nb-dark {
+  --nb-bg: #161618;
+  --nb-card: #222225;
+  --nb-field: #1c1c1f;
+  --nb-ink: #ececf0;
+  --nb-soft: #b0b0b8;
+  --nb-line: #85858e;
+  --nb-hair: #38383d;
+  --nb-accent: #7dbcff;
+  --nb-on-accent: #0b1a2b;
+  --nb-keyword: #9bcbff;
+  --nb-string: #ffc591;
+  --nb-warn: #33261a;
+  --nb-warn-ink: #ffcf9f;
+  color-scheme: dark;
+}
+html.nb-large { --nb-text: 22px; --nb-code: 20px; }
+html.nb-larger { --nb-text: 26px; --nb-code: 23px; }
+
+/* ---- Hand the same values to Jupyter ---- */
+body.jp-ThemedContainer[data-notebook] {
+  --jp-ui-font-family: var(--nb-sans);
+  --jp-content-font-family: var(--nb-sans);
+  --jp-code-font-family: var(--nb-mono);
+  --jp-code-font-family-default: var(--nb-mono);
+  --jp-ui-font-size1: 16px;
+  --jp-ui-font-color0: var(--nb-ink);
+  --jp-ui-font-color1: var(--nb-ink);
+  --jp-content-font-size1: var(--nb-text);
+  --jp-content-line-height: 1.55;
+  --jp-content-font-color0: var(--nb-ink);
+  --jp-content-font-color1: var(--nb-ink);
+  --jp-content-link-color: var(--nb-accent);
+  --jp-code-font-size: var(--nb-code);
+  --jp-code-line-height: 1.65;
+  --jp-code-padding: 0px;
+  --jp-brand-color1: var(--nb-accent);
+  --jp-brand-color2: var(--nb-accent);
+  --jp-layout-color0: var(--nb-bg);
+  --jp-layout-color1: var(--nb-bg);
+  --jp-layout-color2: var(--nb-bg);
+  --jp-cell-editor-background: transparent;
+  --jp-cell-editor-active-background: transparent;
+  --jp-cell-editor-border-color: transparent;
+  --jp-cell-editor-active-border-color: transparent;
+  --jp-cell-editor-box-shadow: none;
+  --jp-cell-prompt-width: 0px;
+  --jp-cell-padding: 0px;
+  --jp-elevation-z4: none;
+  --jp-notebook-max-width: calc(var(--nb-width) + 32px);
+  --jp-private-toolbar-height: 0px;
+  --jp-rendermime-error-background: transparent;
+  --jp-editor-cursor-color: var(--nb-ink);
+  --jp-mirror-editor-keyword-color: var(--nb-keyword);
+  --jp-mirror-editor-operator-color: var(--nb-ink);
+  --jp-mirror-editor-string-color: var(--nb-string);
+  --jp-mirror-editor-string-2-color: var(--nb-string);
+  --jp-mirror-editor-comment-color: var(--nb-soft);
+  --jp-mirror-editor-variable-color: var(--nb-ink);
+  --jp-mirror-editor-variable-2-color: var(--nb-ink);
+  --jp-mirror-editor-property-color: var(--nb-ink);
+  --jp-mirror-editor-punctuation-color: var(--nb-ink);
+  --jp-mirror-editor-bracket-color: var(--nb-ink);
+  --jp-mirror-editor-number-color: var(--nb-ink);
+  --jp-mirror-editor-atom-color: var(--nb-keyword);
+  --jp-mirror-editor-builtin-color: var(--nb-ink);
+  --jp-mirror-editor-def-color: var(--nb-ink);
+  background: var(--nb-bg);
+  color: var(--nb-ink);
+  font-family: var(--nb-sans);
+}
+
+/* ---- Jupyter's own bars are measured by its layout, so shrink them ---- */
+body[data-notebook] #top-panel-wrapper { box-sizing: border-box; min-height: 73px; background: var(--nb-bg); border-bottom: 1px solid var(--nb-hair); }
+body[data-notebook] #top-panel { box-sizing: border-box; min-height: 72px; max-width: none; padding: 0; }
+body[data-notebook] #top-panel > :not(.nb-header):not(#jp-skiplink) { display: none !important; }
+body[data-notebook] #menu-panel-wrapper { min-height: 0; border: 0; box-shadow: none; }
+body[data-notebook] #menu-panel { display: none; }
+body[data-notebook] .jp-NotebookPanel-toolbar { visibility: hidden; overflow: hidden; padding: 0 !important; border: 0; box-shadow: none; }
+
+/* ---- Header ---- */
+/* Buttons use !important because Jupyter squares off every button. */
+.nb-header {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 0 clamp(16px, 4vw, 40px);
+  font: 400 17px/1.4 var(--nb-sans);
+  color: var(--nb-ink);
+}
+.nb-title { flex: 1; display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+.nb-home-link { box-sizing: border-box; flex: none; padding: 0; color: var(--nb-ink); text-decoration: none; }
+.nb-title strong { overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.nb-saved { flex: none; color: var(--nb-soft); }
+.nb-actions { flex: none; display: flex; align-items: center; gap: 8px; }
+.nb-header button, .nb-extras button { color: var(--nb-ink); font-family: var(--nb-sans); cursor: pointer; }
+.nb-btn {
+  display: grid;
+  place-items: center;
+  min-width: 48px;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 12px !important;
+  background: var(--nb-card);
+  font-size: 17px;
+  font-weight: 600;
+}
+.nb-btn svg { width: 22px; height: 22px; }
+.nb-switch { display: flex; align-items: center; box-sizing: border-box; width: 72px; height: 44px; padding: 5px; border: 1px solid var(--nb-line); border-radius: 22px !important; background: var(--nb-card); }
+.nb-switch[aria-checked="true"] { justify-content: flex-end; }
+.nb-switch span { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--nb-accent); color: var(--nb-on-accent); }
+.nb-switch svg { width: 18px; height: 18px; }
+
+/* ---- Panels under the header ---- */
+.nb-extras { font: 400 17px/1.4 var(--nb-sans); color: var(--nb-ink); }
+.nb-extras [hidden] { display: none !important; }
+.nb-panel {
+  position: fixed;
+  z-index: 100;
+  top: 80px;
+  right: clamp(16px, 4vw, 40px);
+  box-sizing: border-box;
+  width: min(320px, calc(100vw - 32px));
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid var(--nb-line);
+  border-radius: 18px;
+  background: var(--nb-field);
+}
+.nb-panel strong { font-weight: 600; }
+.nb-panel label { display: flex; align-items: center; justify-content: space-between; min-height: 44px; cursor: pointer; }
+.nb-panel input { width: 24px; height: 24px; margin: 0; accent-color: var(--nb-accent); }
+.nb-sizes { display: flex; gap: 8px; }
+.nb-sizes button { flex: 1; height: 48px; border: 2px solid transparent; border-radius: 12px !important; background: var(--nb-card); font-weight: 600; line-height: 1; }
+.nb-sizes button[aria-pressed="true"] { border-color: var(--nb-accent); }
+.nb-sizes [data-size="0"] { font-size: 17px; }
+.nb-sizes [data-size="1"] { font-size: 22px; }
+.nb-sizes [data-size="2"] { font-size: 27px; }
+.nb-menu { width: 230px; padding: 8px; gap: 0; }
+.nb-menu button { min-height: 44px; padding: 0 14px; border: 0; border-radius: 10px !important; background: none; font-size: 17px; text-align: left; }
+.nb-menu button:hover { background: var(--nb-card); }
+.nb-menu .nb-menu-download { display: none; }
+
+/* ---- One step at a time ---- */
+body[data-notebook] .jp-Cell.nb-off { display: none !important; }
+#nb-steps {
+  position: fixed;
+  z-index: 50;
+  inset: auto 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px max(16px, calc((100% - var(--nb-width)) / 2));
+  border-top: 1px solid var(--nb-hair);
+  background: var(--nb-bg);
+}
+#nb-steps span { color: var(--nb-soft); }
+#nb-steps button { height: 52px; padding: 0 28px; border: 1px solid var(--nb-line); border-radius: 26px !important; background: none; font-size: 17px; font-weight: 600; }
+#nb-steps [data-step="1"] { border-color: var(--nb-accent); background: var(--nb-accent); color: var(--nb-on-accent); }
+#nb-steps button:disabled { visibility: hidden; }
+
+/* ---- Page ---- */
+body[data-notebook] #main-panel,
+body[data-notebook] .jp-NotebookPanel,
+body[data-notebook] .jp-Notebook,
+body[data-notebook] .jp-WindowedPanel-outer { background: var(--nb-bg); box-shadow: none; }
+body[data-notebook] .jp-Notebook .jp-WindowedPanel-viewport { padding: 36px 16px 96px !important; background: var(--nb-bg); box-shadow: none; }
+body[data-notebook] .jp-WindowedPanel-inner { margin-top: 0; }
+body[data-notebook] .jp-Notebook-footer { display: none; }
+body[data-notebook] .jp-Cell { margin: 0; padding: 8px 0; border: 0; }
+body[data-notebook] .jp-Collapser,
+body[data-notebook] .jp-collapseHeadingButton,
+body[data-notebook] .jp-InputPrompt,
+body[data-notebook] .jp-OutputPrompt,
+body[data-notebook] .jp-MarkdownCell .jp-cell-toolbar { display: none !important; }
+body[data-notebook] .jp-Notebook .jp-Cell.jp-mod-selected { background: none; }
+
+body[data-notebook] .jp-RenderedHTMLCommon { padding: 0; font-family: var(--nb-sans); }
+body[data-notebook] .jp-RenderedHTMLCommon :is(h1, h2, h3) { margin: 40px 0 12px; font-weight: 700; line-height: 1.25; }
+body[data-notebook] .jp-RenderedHTMLCommon h1 { font-size: 1.9em; letter-spacing: -0.01em; }
+body[data-notebook] .jp-RenderedHTMLCommon h2 { font-size: 1.45em; }
+body[data-notebook] .jp-RenderedHTMLCommon h3 { font-size: 1.2em; }
+body[data-notebook] .jp-Cell:first-child .jp-RenderedHTMLCommon > :first-child,
+html.nb-focus body[data-notebook] .jp-RenderedHTMLCommon > :first-child { margin-top: 8px; }
+body[data-notebook] .jp-RenderedHTMLCommon p { max-width: 62ch; margin: 0 0 12px; }
+body[data-notebook] .jp-RenderedHTMLCommon :not(pre) > code { padding: 1px 6px; border-radius: 6px; background: var(--nb-card); font-size: 0.9em; }
+
+/* ---- Code cells ---- */
+body[data-notebook] .jp-CodeCell .jp-InputArea { position: relative; align-items: flex-start; gap: 14px; padding: 16px; border-radius: 18px; background: var(--nb-card); }
+body[data-notebook] .jp-CodeCell .jp-InputArea:focus-within { outline: 2px solid var(--nb-accent); }
+body[data-notebook] .jp-CodeCell .jp-InputArea-editor { flex: 1; min-width: 0; margin: 0; padding: 8px 0; border: 0; }
+body[data-notebook] .jp-CodeCell .cm-gutters { display: none; border: 0; background: none; color: var(--nb-soft); }
+html.nb-lines body[data-notebook] .jp-CodeCell .cm-gutters { display: flex; }
+body[data-notebook] .jp-cell-toolbar { top: 14px; right: 12px; background: var(--nb-card); }
+.nb-run {
+  order: -1;
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50% !important;
+  background: var(--nb-accent);
+  cursor: pointer;
+}
+.nb-run svg { width: 22px; height: 22px; fill: var(--nb-on-accent); }
+
+/* ---- Output ---- */
+body[data-notebook] .jp-CodeCell .jp-OutputArea-child { padding: 10px 0 0; }
+body[data-notebook] .jp-OutputArea-output { padding: 0 16px 0 74px; background: none !important; }
+body[data-notebook] .jp-OutputArea-output:has(.nb-error) { padding: 0; }
+body[data-notebook] .jp-OutputArea-output pre { color: var(--nb-ink); font-size: var(--nb-code); line-height: 1.65; white-space: pre-wrap; word-break: normal; overflow-wrap: anywhere; }
+body[data-notebook] .jp-Stdin { padding: 0 16px 0 74px; font-size: var(--nb-code); }
+body[data-notebook] .jp-Stdin-prompt { color: var(--nb-ink); }
+body[data-notebook] .jp-Stdin-input { min-height: 44px; padding: 0 12px; border: 2px solid var(--nb-accent); border-radius: 10px; background: var(--nb-field); color: var(--nb-ink); font-size: var(--nb-code); }
+body[data-notebook] .jp-Stdin-input::placeholder { color: transparent; }
+
+.nb-error { display: flex; flex-direction: column; gap: 10px; padding: 20px; border-radius: 18px; background: var(--nb-warn); color: var(--nb-ink); font: 400 var(--nb-text)/1.55 var(--nb-sans); }
+.nb-error p { margin: 0; }
+.nb-error code { font: 400 var(--nb-code)/1.6 var(--nb-mono); overflow-wrap: anywhere; }
+.nb-error-where { display: flex; align-items: center; gap: 10px; color: var(--nb-warn-ink); font-weight: 700; }
+.nb-error-where svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nb-error summary { display: inline-block; padding: 8px 0; cursor: pointer; text-decoration: underline; }
+body[data-notebook] pre[hidden] { display: none; }
+
+/* ---- Tables, gaps and question boxes ---- */
+body[data-notebook] .jp-RenderedHTMLCommon table {
+  width: 100%;
+  margin: 4px 0 16px;
+  border: 1px solid var(--nb-line);
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: clip;
+  background: var(--nb-field);
+  font: 400 var(--nb-code)/1.5 var(--nb-mono);
+}
+body[data-notebook] .jp-RenderedHTMLCommon :is(th, td) { max-width: none; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--nb-line); background: none; color: var(--nb-ink); text-align: left; }
+body[data-notebook] .jp-RenderedHTMLCommon :is(th, td) + :is(th, td) { border-left: 1px solid var(--nb-line); }
+body[data-notebook] .jp-RenderedHTMLCommon tbody tr { background: none !important; }
+body[data-notebook] .jp-RenderedHTMLCommon tbody tr:last-child td { border-bottom: 0; }
+body[data-notebook] .jp-RenderedHTMLCommon th { background: var(--nb-card); font-weight: 700; }
+body[data-notebook] .jp-RenderedHTMLCommon td:has(.nb-blank:only-child) { padding: 0; }
+/* Code font only in tables pupils fill in, such as trace tables. */
+body[data-notebook] .jp-RenderedHTMLCommon table:not(:has(.nb-blank)) { font-family: var(--nb-sans); font-size: 1em; }
+.nb-field { box-sizing: border-box; border: 1px solid var(--nb-line); background: var(--nb-field); color: var(--nb-ink); font: 400 var(--nb-text)/1.55 var(--nb-sans); }
+.nb-blank .nb-field { field-sizing: content; min-width: 140px; max-width: 100%; min-height: 44px; padding: 0 12px; border-radius: 10px; }
+td .nb-blank:only-child .nb-field { display: block; width: 100%; min-width: 120px; min-height: 54px; padding: 0 16px; border: 0; border-radius: 0; background: none; font: inherit; }
+.nb-box { display: block; }
+.nb-box .nb-field { display: block; field-sizing: content; width: 100%; min-height: 148px; padding: 14px 16px; border-radius: 12px; resize: vertical; }
+
+/* ---- Keyboard focus ---- */
+:is(.nb-header, .nb-extras, .nb-error) :focus-visible,
+.nb-run:focus-visible,
+.nb-field:focus-visible { outline: 3px solid var(--nb-accent); outline-offset: 3px; }
+td .nb-field:focus-visible { outline-offset: -3px; }
+:is(.nb-btn, .nb-switch, .nb-run, #nb-steps button):hover { filter: brightness(0.94); }
+html.nb-dark :is(.nb-btn, .nb-switch, .nb-run, #nb-steps button):hover { filter: brightness(1.12); }
+
+/* ---- Loading screen ---- */
+body[data-notebook] #jupyterlite-loading-indicator { background: var(--nb-bg); }
+body[data-notebook] .jupyterlite-moon,
+body[data-notebook] #jupyterlite-main-logo { display: none; }
+body[data-notebook] .jupyterlite-loading-indicator-text { bottom: 50%; color: var(--nb-ink); font: 600 20px var(--nb-sans); }
+
+/* ---- Narrow screens ---- */
+@media (max-width: 760px) {
+  body[data-notebook] .jp-CodeCell .jp-InputArea { flex-direction: row; }
+  .nb-saved, .nb-download { display: none; }
+  .nb-menu .nb-menu-download { display: block; }
+  body[data-notebook] .jp-OutputArea-output, body[data-notebook] .jp-Stdin { padding-left: 16px; }
+}

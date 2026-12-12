@@ -1,0 +1,37 @@
+{
+  "@jupyterlab/apputils-extension:themes": {
+    "adaptive-theme": false
+  },
+  "@jupyterlab/notebook-extension:tracker": {
+    "codeCellConfig": {
+      "lineNumbers": true,
+      "lineWrap": false
+    },
+    "windowingMode": "none"
+  },
+  "@jupyterlab/cell-toolbar-extension:plugin": {
+    "toolbar": [
+      {
+        "name": "duplicate-cell",
+        "command": "notebook:duplicate-below",
+        "disabled": true
+      },
+      {
+        "name": "insert-cell-above",
+        "command": "notebook:insert-cell-above",
+        "disabled": true
+      },
+      {
+        "name": "insert-cell-below",
+        "command": "notebook:insert-cell-below",
+        "disabled": true
+      }
+    ]
+  },
+  "@jupyterlab/docmanager-extension:plugin": {
+    "autosaveInterval": 15
+  },
+  "@jupyter-notebook/application-extension:top": {
+    "visible": "yes"
+  }
+}

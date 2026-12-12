@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Python Notebooks</title>
+<link rel="stylesheet" href="static/notebook.css">
+<link rel="stylesheet" href="static/home.css">
+<script src="static/vendor/localforage.min.js"></script>
+<script src="static/home.js" defer></script>
+</head>
+<body class="nb-home">
+<header class="nb-header">
+  <div class="nb-title"><strong>Python notebooks</strong></div>
+  <button type="button" class="nb-switch" role="switch" aria-label="Dark mode"><span></span></button>
+</header>
+<main>
+  <h1>Your notebooks</h1>
+  <div class="home-actions">
+    <button type="button" id="open" class="home-main">Open a file</button>
+    <button type="button" id="new">New notebook</button>
+    <input type="file" id="file" accept=".ipynb" multiple hidden>
+  </div>
+  <p id="message" role="status"></p>
+
+  <section aria-labelledby="recent-title">
+    <h2 id="recent-title">Recent</h2>
+    <p class="home-note">Saved in this browser, on this computer only. Download anything you want to keep.</p>
+    <ul id="recent" class="home-list"></ul>
+    <button type="button" id="more" hidden>Show all</button>
+  </section>
+
+  <section aria-labelledby="lessons-title">
+    <h2 id="lessons-title">Lessons</h2>
+    <ul id="lessons" class="home-list"></ul>
+  </section>
+</main>
+
+<dialog id="new-dialog" aria-labelledby="new-title">
+  <form method="dialog">
+    <h2 id="new-title">New notebook</h2>
+    <label for="new-name">Name</label>
+    <input id="new-name" maxlength="60" autocomplete="off" required>
+    <div class="home-actions">
+      <button type="submit" value="ok" class="home-main">Create</button>
+      <button type="submit" value="cancel" formnovalidate>Cancel</button>
+    </div>
+  </form>
+</dialog>
+
+<dialog id="delete-dialog" aria-labelledby="delete-title">
+  <form method="dialog">
+    <h2 id="delete-title">Delete your work?</h2>
+    <p id="delete-text"></p>
+    <div class="home-actions">
+      <button type="submit" value="cancel" class="home-main" autofocus>Keep it</button>
+      <button type="submit" value="ok">Delete</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

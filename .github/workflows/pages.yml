@@ -27,6 +27,7 @@ jobs:
           python-version: "3.14"
           cache: pip
       - run: pip install -r requirements.txt
+      - run: python tests/test_teaching.py
       - run: python tools/build_site.py
       - uses: actions/upload-pages-artifact@v5
         with:

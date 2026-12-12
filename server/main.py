@@ -1,4 +1,4 @@
-"""Serves the Teams tab page and the built JupyterLite site."""
+"""Development server. Serves ./site the way GitHub Pages does."""
 import mimetypes
 from pathlib import Path
 
@@ -19,7 +19,7 @@ for mime, ext in [
     mimetypes.add_type(mime, ext)
 
 ROOT = Path(__file__).resolve().parent.parent
-STATIC = Path(__file__).resolve().parent / "static"
+SITE = ROOT / "site"
 
 # https://learn.microsoft.com/microsoftteams/platform/tabs/how-to/tab-requirements
 FRAME_ANCESTORS = " ".join([
@@ -52,13 +52,12 @@ def health():
 
 @app.get("/tab")
 def tab():
-    return FileResponse(STATIC / "tab.html")
+    return FileResponse(SITE / "tab.html")
 
 
 @app.get("/about")
 def about():
-    return FileResponse(STATIC / "about.html")
+    return FileResponse(SITE / "about.html")
 
 
-app.mount("/static", StaticFiles(directory=STATIC), name="static")
-app.mount("/lite", StaticFiles(directory=ROOT / "dist", html=True), name="lite")
+app.mount("/", StaticFiles(directory=SITE, html=True), name="site")
