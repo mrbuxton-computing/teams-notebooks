@@ -1,0 +1,29 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/teams/v1.30/MicrosoftTeams.schema.json",
+  "manifestVersion": "1.30",
+  "version": "0.1.0",
+  "id": "d08b8a6d-c05e-40cc-9838-45eabce96574",
+  "developer": {
+    "name": "Python Notebooks (dev)",
+    "websiteUrl": "{{BASE}}/about",
+    "privacyUrl": "{{BASE}}/about",
+    "termsOfUseUrl": "{{BASE}}/about"
+  },
+  "name": { "short": "Python Notebooks", "full": "Python Notebooks (development)" },
+  "description": {
+    "short": "Run Python notebooks in Teams.",
+    "full": "Open, run and save Jupyter notebooks inside Teams. Python runs in your browser."
+  },
+  "icons": { "color": "color.png", "outline": "outline.png" },
+  "accentColor": "#2B5B84",
+  "staticTabs": [
+    {
+      "entityId": "notebooks",
+      "name": "Notebooks",
+      "contentUrl": "{{BASE}}/tab",
+      "websiteUrl": "{{BASE}}/tab",
+      "scopes": ["personal"]
+    }
+  ],
+  "validDomains": ["{{HOST}}"]
+}
