@@ -307,3 +307,6 @@ body[data-notebook] .jupyterlite-loading-indicator-text { bottom: 50%; color: va
   .nb-menu .nb-menu-download { display: block; }
   body[data-notebook] .jp-OutputArea-output, body[data-notebook] .jp-Stdin { padding-left: 16px; }
 }
+
+/* Show != == <= >= exactly as typed. JetBrains Mono would join them into one symbol. */
+body[data-notebook], body[data-notebook] :is(.cm-editor, .cm-editor *, pre, code, table, input, textarea) { font-variant-ligatures: none !important; }
