@@ -326,3 +326,46 @@ body[data-notebook] .nb-hint-box [hidden] { display: none; }
 .nb-hint-answer { padding: 20px; border-radius: 18px; background: var(--nb-card); }
 body[data-notebook] .nb-hint-answer pre { margin: 0; padding: 0; background: none; color: var(--nb-ink); font: 400 var(--nb-code)/1.65 var(--nb-mono); white-space: pre-wrap; }
 .nb-hint-box :focus-visible { outline: 3px solid var(--nb-accent); outline-offset: 3px; }
+
+/* ---- Code puzzles: gaps and Parsons problems ---- */
+body[data-notebook] .nb-has-puzzle :is(.jp-InputArea-editor, .jp-cell-toolbar) { display: none; }
+.nb-puzzle { flex: 1; min-width: 0; padding: 12px 16px 12px 4px; color: var(--nb-ink); font: 400 var(--nb-code)/1.65 var(--nb-mono); }
+.nb-gaps { overflow-x: auto; counter-reset: line; }
+.nb-code-line { white-space: pre; }
+.nb-gaps .nb-code-line { min-height: 1.65em; line-height: 2.1; }
+html.nb-lines .nb-gaps .nb-code-line::before { counter-increment: line; content: counter(line); display: inline-block; width: 2ch; margin-right: 2ch; color: var(--nb-soft); text-align: right; }
+.nb-k { color: var(--nb-keyword); font-weight: 700; }
+.nb-s { color: var(--nb-string); }
+.nb-c { color: var(--nb-soft); font-style: italic; }
+.nb-gap { box-sizing: border-box; height: 1.9em; margin: 0 2px; padding: 0 1ch; border: 1px solid var(--nb-line); border-radius: 8px; background: var(--nb-field); color: var(--nb-ink); font: inherit; line-height: 1.6; }
+.nb-gap:focus { outline: 3px solid var(--nb-accent); outline-offset: 0; }
+
+.nb-parsons-help { margin: 0 0 12px; font-family: var(--nb-sans); font-size: var(--nb-text); }
+.nb-bank { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin-bottom: 16px; }
+.nb-bank[hidden] { display: none; }
+.nb-program { display: flex; flex-direction: column; gap: 6px; min-height: 64px; padding: 12px; overflow-x: auto; border: 1px solid var(--nb-line); border-radius: 12px; background: var(--nb-field); counter-reset: line; }
+.nb-parsons-empty { margin: auto; color: var(--nb-soft); font-family: var(--nb-sans); }
+.nb-line { min-height: 44px; padding: 0 14px; border: 1px solid var(--nb-line); border-radius: 10px !important; background: var(--nb-bg); color: var(--nb-ink); font: inherit; text-align: left; white-space: pre; cursor: grab; user-select: none; }
+.nb-line:hover { border-color: var(--nb-accent); }
+.nb-line[aria-pressed="true"] { border-color: var(--nb-accent); box-shadow: 0 0 0 1px var(--nb-accent); }
+.nb-line:focus-visible, .nb-parsons-tools button:focus-visible { outline: 3px solid var(--nb-accent); outline-offset: 2px; }
+.nb-program .nb-line { touch-action: none; }
+.nb-dragging { opacity: 0.35; }
+.nb-ghost { position: fixed; z-index: 1000; margin: 0; cursor: grabbing; pointer-events: none; box-shadow: 0 6px 20px rgb(0 0 0 / 25%); }
+.nb-drop { flex: none; width: 160px; height: 6px; border-radius: 3px; background: var(--nb-accent); }
+.nb-parsons-tools { display: flex; gap: 8px; margin-top: 12px; }
+.nb-parsons-tools button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--nb-line); border-radius: 12px !important; background: var(--nb-bg); color: var(--nb-ink); cursor: pointer; }
+.nb-parsons-tools button:disabled { opacity: 0.4; cursor: default; }
+.nb-parsons-tools svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.nb-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 760px) {
+  body[data-notebook] .jp-InputArea:has(> .nb-parsons) { flex-wrap: wrap; }
+  .nb-parsons { flex-basis: 100%; padding: 12px 4px; }
+}
+body[data-notebook] :is(.nb-puzzle, .nb-puzzle *, .nb-hint-answer pre) { font-variant-ligatures: none !important; }
+/* Make Parsons lines look like blocks you can pick up */
+.nb-line { padding-left: 10px; box-shadow: 0 1px 2px rgb(0 0 0 / 18%); }
+.nb-line::before { content: ""; display: inline-block; width: 12px; height: 18px; margin-right: 12px; vertical-align: -4px; background: radial-gradient(circle, var(--nb-soft) 1.6px, transparent 2px) 0 0 / 6px 6px; }
+.nb-line:hover { box-shadow: 0 3px 8px rgb(0 0 0 / 22%); }
+.nb-line[aria-pressed="true"] { box-shadow: 0 0 0 1px var(--nb-accent), 0 3px 8px rgb(0 0 0 / 22%); }
+.nb-ghost { box-shadow: 0 8px 24px rgb(0 0 0 / 30%) !important; }

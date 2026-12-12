@@ -266,7 +266,7 @@ def _nb_setup():
             if match:
                 return f"Check your spelling and capital letters. Did you mean {match}?"
         if "____" in line:
-            return "Replace every ____ on this line with your own code."
+            return "Fill in every gap (____) on this line."
         if kind == "SyntaxError":
             if re.match(r"else\s+if\b", line):
                 return "Python has a single word for else if. What is it?"

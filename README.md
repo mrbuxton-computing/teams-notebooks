@@ -28,6 +28,15 @@ In a text (Markdown) cell:
 - `[box]` is a larger box for a written answer.
 - `[hint 1]` is a button that asks for the pupil's initials, sends them to your Power Automate flow, and shows the flow's reply. Add the flow to the notebook's metadata: `"hints": {"worksheet": "KrillionDictionaries", "url": "https://..."}`.
 
+In a code cell:
+
+- `____` (four underscores) is a gap pupils type into. The cell runs the finished code.
+- `# parsons` as the first line makes a Parsons problem. Write the finished program under it. The site shuffles the lines, and pupils order and indent them.
+  - `# parsons: order only` keeps your indentation, so pupils only order the lines.
+  - End a line with `# extra` if it is a trick line that doesn't belong.
+
+Cells become puzzles when the notebook is opened, not while you type. Before a Parsons problem is first opened, the file contains the correct order.
+
 Keep notebooks containing a flow's address in `private/`, which is never published. Anyone with the address can send it requests.
 
 Start each task with a heading (`## 2. Fill in the table`). Pupils can turn on "One step at a time", and each heading starts a new step.

@@ -60,8 +60,10 @@
         model.executionState = "idle";
         model.executionCount = null;
         cell.setPrompt("");
-        // Drop an input() box that nothing is waiting for any more.
-        if (cell.node.querySelector(".jp-Stdin-input")) cell.outputArea.model.clear();
+      }
+      // Remove an input() box that nothing is waiting for any more.
+      for (const output of [...cell.outputArea.widgets]) {
+        if (output.node.querySelector(".jp-Stdin-input")) output.dispose();
       }
     }
     app.commands.execute("apputils:notify", {
@@ -86,6 +88,17 @@
       } finally {
         button.disabled = false;
       }
+      return;
+    }
+    const waiting = panel.node.querySelector(".jp-Stdin-input");
+    if (waiting && panel.sessionContext.pendingInput) {
+      waiting.scrollIntoView({ block: "center" });
+      waiting.focus();
+      app.commands.execute("apputils:notify", {
+        message: "Another program is waiting for your answer. Type it in the box and press Enter first.",
+        type: "info",
+        options: { autoClose: 6000 },
+      });
       return;
     }
     const cell = button.closest(".jp-CodeCell");
