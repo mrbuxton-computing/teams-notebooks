@@ -100,17 +100,38 @@
     });
     showSaved();
 
-    // Save before going back to the home page
+    // Tries to save. Returns true only if everything on screen is saved.
+    async function trySave() {
+      document.activeElement?.blur(); // stores an answer that is still being typed
+      try {
+        if (panel.context.model.dirty) await panel.context.save();
+      } catch (error) {
+        console.error("Save failed", error);
+      }
+      return !panel.context.model.dirty;
+    }
+
+    // Downloads what is on screen, not the saved copy, so it still works when
+    // saving doesn't.
+    async function download() {
+      await trySave();
+      const text = JSON.stringify(panel.context.model.toJSON(), null, 1) + "\n";
+      const link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([text], { type: "application/x-ipynb+json" }));
+      link.download = panel.context.path.split("/").pop();
+      document.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 10000);
+    }
+
+    // Save before going back to the home page. If that fails, stay here, where
+    // the header says to download the work.
     find(".nb-home-link").addEventListener("click", async (event) => {
       if (event.ctrlKey || event.metaKey || event.shiftKey) return;
       event.preventDefault();
       const { href } = event.currentTarget;
-      document.activeElement?.blur(); // stores an answer that is still being typed
-      try {
-        if (panel.context.model.dirty) await panel.context.save();
-      } finally {
-        window.parent.location.assign(href);
-      }
+      if (await trySave()) window.parent.location.assign(href);
     });
 
     // ---- Steps: a new step starts at each text cell that begins with a heading
@@ -215,8 +236,7 @@
         } else if (command) {
           openPanel(null);
           if (command === "download") {
-            await panel.context.save();
-            app.commands.execute("docmanager:download");
+            await download();
           } else if (command === "restart") {
             await window.nbRestartPython(app, panel);
           } else {
